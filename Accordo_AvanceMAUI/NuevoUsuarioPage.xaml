@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Accordo_AvanceMAUI.NuevoUsuarioPage"
+             Title="Nuevo Usuario"
+             BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#000000}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Registro de Nuevo Usuario" FontSize="20" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+
+            <Label Text="Nombre completo:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+            <Entry x:Name="EntryNombreCompleto" Placeholder="Ej. Juan Pérez" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+
+            <Label Text="Nombre de usuario:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+            <Entry x:Name="EntryNombreUsuario" Placeholder="Ej. jperez" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+
+            <Label Text="Correo electrónico:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+            <Entry x:Name="EntryCorreo" Keyboard="Email" Placeholder="correo@ejemplo.com" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+
+            <Label Text="Rol a asignar:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+            <Picker x:Name="PickerRol" SelectedIndexChanged="OnRolCambiado" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+
+            <VerticalStackLayout x:Name="PanelVinculoMusico" Spacing="8" IsVisible="False">
+                <Label Text="Datos del Músico (Vínculo):" FontAttributes="Bold" TextColor="#7C5CFF" />
+                <Entry x:Name="EntryInstrumento" Placeholder="Instrumento (Ej. Violín)" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+                <Entry x:Name="EntryTelMusico" Keyboard="Telephone" Placeholder="Teléfono" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+                <Entry x:Name="EntryWhatsAppMusico" Keyboard="Telephone" Placeholder="WhatsApp" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="PanelVinculoCliente" Spacing="8" IsVisible="False">
+                <Label Text="Datos del Cliente (Vínculo):" FontAttributes="Bold" TextColor="#7C5CFF" />
+                <Entry x:Name="EntryTelCliente" Keyboard="Telephone" Placeholder="Teléfono" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+                <Entry x:Name="EntryWhatsAppCliente" Keyboard="Telephone" Placeholder="WhatsApp" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+            </VerticalStackLayout>
+
+            <Label Text="Contraseña temporal:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+            <Entry x:Name="EntryPassTemp" IsPassword="True" Placeholder="Mínimo 11 caracteres" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+
+            <Label Text="Confirmar contraseña temporal:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+            <Entry x:Name="EntryPassConfirm" IsPassword="True" Placeholder="Repite la contraseña" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+
+            <Button Text="Crear Cuenta"
+                    Clicked="OnCrearCuentaClicked"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    Margin="0,10,0,0" />
+
+            <Label x:Name="LabelResultado" FontSize="15" FontAttributes="Bold" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

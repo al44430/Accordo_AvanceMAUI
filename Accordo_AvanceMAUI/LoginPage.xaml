@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Accordo_AvanceMAUI.LoginPage"
+             Title="Ingresar a Accordo"
+             BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#000000}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14" VerticalOptions="Center">
+            <Label Text="Accordo"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#7C5CFF" />
+            <Label Text="Gestión de Ensamble Musical"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light=#666666, Dark=#A0A8B8}" />
+
+            <!-- Selector de Línea de Interfaz solicitado para la Expo -->
+            <Border Stroke="{AppThemeBinding Light=#D0D5DD, Dark=#2A2F3D}"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#F8F9FA, Dark=#0D0F14}"
+                    Padding="12"
+                    StrokeShape="RoundRectangle 12"
+                    Margin="0,6,0,0">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Modo de visualización:"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#111827, Dark=#F3F4F6}" />
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
+                        <RadioButton x:Name="RadioResponsivo"
+                                     Grid.Column="0"
+                                     Content="Responsivo"
+                                     GroupName="ModoInterfaz"
+                                     TextColor="{AppThemeBinding Light=#111827, Dark=#FFFFFF}"
+                                     CheckedChanged="OnModoInterfazChanged" />
+                        <RadioButton x:Name="RadioGalaxyA15"
+                                     Grid.Column="1"
+                                     Content="Samsung Galaxy A15"
+                                     GroupName="ModoInterfaz"
+                                     TextColor="{AppThemeBinding Light=#111827, Dark=#FFFFFF}"
+                                     CheckedChanged="OnModoInterfazChanged" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Usuario o correo:"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=#111827, Dark=#F3F4F6}" />
+            <Entry x:Name="EntryUsuario"
+                   Placeholder="Ej. admin, coord, musico o cliente"
+                   TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                   PlaceholderColor="Gray"
+                   BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+
+            <Label Text="Contraseña:"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=#111827, Dark=#F3F4F6}" />
+            <Entry x:Name="EntryPassword"
+                   Placeholder="Escribe tu contraseña"
+                   IsPassword="True"
+                   TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                   PlaceholderColor="Gray"
+                   BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+
+            <Label Text="Rol de prueba (Cascarón):"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=#111827, Dark=#F3F4F6}" />
+            <Picker x:Name="PickerRolPrueba"
+                    TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                    BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Coordinador</x:String>
+                        <x:String>Admin</x:String>
+                        <x:String>Musico</x:String>
+                        <x:String>Cliente</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <HorizontalStackLayout Spacing="8">
+                <CheckBox x:Name="CheckPrimerIngreso" Color="#7C5CFF" />
+                <Label Text="Simular primer ingreso (cambiar contraseña)"
+                       FontSize="12"
+                       VerticalOptions="Center"
+                       TextColor="{AppThemeBinding Light=#666666, Dark=#A0A8B8}" />
+            </HorizontalStackLayout>
+
+            <Button Text="Ingresar"
+                    Clicked="OnIngresarClicked"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="46"
+                    Margin="0,6,0,0" />
+
+            <Label x:Name="LabelMensaje" TextColor="#FF5252" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

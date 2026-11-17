@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+             x:Class="Accordo_AvanceMAUI.GalaxyA15HostPage"
+             BackgroundColor="#121418"
+             IgnoreSafeArea="True"
+             ios:Page.UseSafeArea="False"
+             SizeChanged="OnHostSizeChanged">
+
+    <!-- Lienzo principal de la tablet (centra el teléfono en vertical u horizontal) -->
+    <Grid x:Name="RootCanvas" IgnoreSafeArea="True" Padding="12">
+
+        <!-- Etiqueta discreta para la Expo -->
+        <Label Text="Vista previa: Samsung Galaxy A15 4G (1080×2340 · 6.5&quot; Super AMOLED · 90Hz)"
+               TextColor="#8E96A4"
+               FontSize="12"
+               HorizontalOptions="Center"
+               VerticalOptions="Start"
+               Margin="0,4,0,0" />
+
+        <!-- Contenedor escalable del dispositivo (411 x 891 dp base) -->
+        <Grid x:Name="PhoneContainer"
+              WidthRequest="427"
+              HeightRequest="907"
+              HorizontalOptions="Center"
+              VerticalOptions="Center">
+
+            <!-- Botones físicos laterales (Volumen y Encendido/Huella a la derecha) -->
+            <BoxView Color="#2A2E37"
+                     WidthRequest="4"
+                     HeightRequest="95"
+                     CornerRadius="2"
+                     HorizontalOptions="End"
+                     VerticalOptions="Start"
+                     Margin="0,190,0,0" />
+            <BoxView Color="#2A2E37"
+                     WidthRequest="4"
+                     HeightRequest="52"
+                     CornerRadius="2"
+                     HorizontalOptions="End"
+                     VerticalOptions="Start"
+                     Margin="0,310,0,0" />
+
+            <!-- Chasis y Bisel del Samsung Galaxy A15 -->
+            <Border Margin="0,0,3,0"
+                    Stroke="#343946"
+                    StrokeThickness="3"
+                    BackgroundColor="#08090B"
+                    Padding="7"
+                    StrokeShape="RoundRectangle 42">
+                <Border.Shadow>
+                    <Shadow Brush="#000000" Offset="0,14" Radius="28" Opacity="0.75" />
+                </Border.Shadow>
+
+                <!-- Pantalla Super AMOLED (#000000 puro) -->
+                <Border BackgroundColor="#000000"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 35">
+
+                    <Grid RowDefinitions="34, *, 18" BackgroundColor="#000000">
+
+                        <!-- Barra de estado superior + Notch Infinity-U (Gota) -->
+                        <Grid Grid.Row="0" ColumnDefinitions="*, Auto, *" Padding="18,4,18,0" BackgroundColor="#000000">
+                            <!-- Hora simulada -->
+                            <Label Grid.Column="0"
+                                   Text="10:35"
+                                   TextColor="#FFFFFF"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center" />
+
+                            <!-- Muesca Infinity-U (Gota característica del Galaxy A15) -->
+                            <Border Grid.Column="1"
+                                    WidthRequest="26"
+                                    HeightRequest="24"
+                                    BackgroundColor="#08090B"
+                                    StrokeThickness="0"
+                                    VerticalOptions="Start"
+                                    Margin="0,-4,0,0"
+                                    StrokeShape="RoundRectangle 0,0,14,14">
+                                <!-- Lente cámara frontal 13 MP -->
+                                <Ellipse WidthRequest="10"
+                                         HeightRequest="10"
+                                         Fill="#16213E"
+                                         Stroke="#283556"
+                                         StrokeThickness="1"
+                                         HorizontalOptions="Center"
+                                         VerticalOptions="Center" />
+                            </Border>
+
+                            <!-- Iconos de estado (4G LTE / Batería 5000 mAh) -->
+                            <HorizontalStackLayout Grid.Column="2"
+                                                   Spacing="6"
+                                                   HorizontalOptions="End"
+                                                   VerticalOptions="Center">
+                                <Label Text="4G+" TextColor="#FFFFFF" FontSize="11" FontAttributes="Bold" />
+                                <Label Text="100%" TextColor="#4ADE80" FontSize="11" FontAttributes="Bold" />
+                            </HorizontalStackLayout>
+                        </Grid>
+
+                        <!-- Área efectiva de la App (.NET MAUI) -->
+                        <ContentPresenter x:Name="AppViewport"
+                                          Grid.Row="1"
+                                          BackgroundColor="#000000" />
+
+                        <!-- Barra de gestos inferior One UI -->
+                        <Grid Grid.Row="2" BackgroundColor="#000000">
+                            <BoxView Color="#6B7280"
+                                     WidthRequest="110"
+                                     HeightRequest="4"
+                                     CornerRadius="2"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Center" />
+                        </Grid>
+
+                    </Grid>
+                </Border>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<FlyoutPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:local="clr-namespace:Accordo_AvanceMAUI"
+            x:Class="Accordo_AvanceMAUI.AppFlyoutPage"
+            Title="Accordo"
+            FlyoutLayoutBehavior="Popover">
+    <FlyoutPage.Flyout>
+        <ContentPage Title="Menú" BackgroundColor="{AppThemeBinding Light=#E5E7EB, Dark=#111318}">
+            <VerticalStackLayout Padding="20" Spacing="14">
+                <Label Text="Accordo"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+                <Label x:Name="LabelUsuarioRol"
+                       FontSize="13"
+                       TextColor="{AppThemeBinding Light=#374151, Dark=#A0A8B8}" />
+
+                <Button x:Name="BtnAgendarEvento" Text="Agendar Evento (CU4)" Clicked="OnAgendarEventoClicked" />
+                <Button x:Name="BtnNuevoUsuario" Text="Nuevo Usuario (CU2)" Clicked="OnNuevoUsuarioClicked" />
+                <Button x:Name="BtnUbicacionBase" Text="Ubicación Base (CU3)" Clicked="OnUbicacionBaseClicked" />
+                <Button x:Name="BtnMisEventos" Text="Mis Eventos" Clicked="OnMisEventosClicked" IsVisible="False" />
+
+                <Button Text="Cerrar Sesión"
+                        Clicked="OnCerrarSesionClicked"
+                        BackgroundColor="#B00020"
+                        TextColor="White"
+                        Margin="0,20,0,0" />
+            </VerticalStackLayout>
+        </ContentPage>
+    </FlyoutPage.Flyout>
+    <FlyoutPage.Detail>
+        <NavigationPage>
+            <x:Arguments>
+                <local:RegistrarEventoPage />
+            </x:Arguments>
+        </NavigationPage>
+    </FlyoutPage.Detail>
+</FlyoutPage>
