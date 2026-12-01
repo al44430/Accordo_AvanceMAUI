@@ -1,57 +1,58 @@
-﻿namespace Accordo_AvanceMAUI
+﻿using Accordo_AvanceMAUI.Services;
+
+namespace Accordo_AvanceMAUI
 {
     public partial class LoginPage : ContentPage
     {
-        private bool _inicializando = true;
-
         public LoginPage()
         {
             InitializeComponent();
-            PickerRolPrueba.SelectedIndex = 0;
-
-            RadioGalaxyA15.IsChecked = App.EsModoGalaxyA15;
-            RadioResponsivo.IsChecked = !App.EsModoGalaxyA15;
-            _inicializando = false;
+            if (App.ModoGalaxyA15)
+                RadioGalaxyA15.IsChecked = true;
+            else
+                RadioResponsivo.IsChecked = true;
         }
 
-        private void OnModoInterfazChanged(object sender, CheckedChangedEventArgs e)
+        private void OnModoVisualChanged(object? sender, CheckedChangedEventArgs e)
         {
-            if (_inicializando || !e.Value) return;
-
-            bool nuevoModoA15 = sender == RadioGalaxyA15;
-            if (App.EsModoGalaxyA15 == nuevoModoA15) return;
-
-            App.EsModoGalaxyA15 = nuevoModoA15;
-            App.CambiarRaiz(new NavigationPage(new LoginPage()));
+            if (!e.Value) return;
+            bool nuevoModo = RadioGalaxyA15.IsChecked;
+            if (App.ModoGalaxyA15 != nuevoModo)
+            {
+                App.ModoGalaxyA15 = nuevoModo;
+                App.NavegarAPagina(new LoginPage(), esRaiz: true);
+            }
         }
 
-        private async void OnIngresarClicked(object sender, EventArgs e)
+        private async void OnIngresarClicked(object? sender, EventArgs e)
         {
+            LabelMensaje.Text = string.Empty;
+
             if (string.IsNullOrWhiteSpace(EntryUsuario.Text) || string.IsNullOrWhiteSpace(EntryPassword.Text))
             {
                 LabelMensaje.Text = "Captura tu usuario o correo y tu contraseña.";
-                EntryUsuario.Text = string.Empty;
+                return;
+            }
+
+            var usuario = await AccordoDatabaseService.ValidarLoginAsync(EntryUsuario.Text.Trim(), EntryPassword.Text);
+            if (usuario == null)
+            {
+                LabelMensaje.Text = "Credenciales inválidas o cuenta inactiva.";
                 EntryPassword.Text = string.Empty;
                 return;
             }
 
-            App.UsuarioActual = EntryUsuario.Text.Trim();
-            App.RolActual = PickerRolPrueba.SelectedItem?.ToString() ?? "Coordinador";
+            App.UsuarioIdActual = usuario.Id;
+            App.UsuarioActual = usuario.NombreCompleto;
+            App.RolActual = usuario.Rol;
 
-            if (CheckPrimerIngreso.IsChecked)
+            if (usuario.DebeCambiarPassword)
             {
-                if (App.EsModoGalaxyA15)
-                {
-                    App.CambiarRaiz(new CambiarPasswordPage(EntryPassword.Text));
-                }
-                else
-                {
-                    await Navigation.PushAsync(new CambiarPasswordPage(EntryPassword.Text));
-                }
+                App.NavegarAPagina(new CambiarPasswordPage(EntryPassword.Text), esRaiz: false);
                 return;
             }
 
-            App.CambiarRaiz(new AppFlyoutPage());
+            App.NavegarAPagina(new AppFlyoutPage(), esRaiz: true);
         }
     }
 }

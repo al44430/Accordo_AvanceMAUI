@@ -6,27 +6,36 @@
             Title="Accordo"
             FlyoutLayoutBehavior="Popover">
     <FlyoutPage.Flyout>
-        <ContentPage Title="Menú" BackgroundColor="{AppThemeBinding Light=#E5E7EB, Dark=#111318}">
-            <VerticalStackLayout Padding="20" Spacing="14">
-                <Label Text="Accordo"
-                       FontSize="24"
-                       FontAttributes="Bold"
-                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
-                <Label x:Name="LabelUsuarioRol"
-                       FontSize="13"
-                       TextColor="{AppThemeBinding Light=#374151, Dark=#A0A8B8}" />
+        <ContentPage Title="Menú" BackgroundColor="#0A1E14">
+            <ScrollView>
+                <VerticalStackLayout Padding="20" Spacing="10">
+                    <Label Text="Accordo" FontSize="24" FontAttributes="Bold" TextColor="#C5A059" />
+                    <Label x:Name="LabelUsuarioRol" FontSize="13" TextColor="LightGray" Margin="0,0,0,8" />
 
-                <Button x:Name="BtnAgendarEvento" Text="Agendar Evento (CU4)" Clicked="OnAgendarEventoClicked" />
-                <Button x:Name="BtnNuevoUsuario" Text="Nuevo Usuario (CU2)" Clicked="OnNuevoUsuarioClicked" />
-                <Button x:Name="BtnUbicacionBase" Text="Ubicación Base (CU3)" Clicked="OnUbicacionBaseClicked" />
-                <Button x:Name="BtnMisEventos" Text="Mis Eventos" Clicked="OnMisEventosClicked" IsVisible="False" />
+                    <Button x:Name="BtnAgendarEvento" Text="Agendar Evento (CU4)" Clicked="OnAgendarEventoClicked" BackgroundColor="#C5A059" TextColor="White" />
+                    <Button x:Name="BtnSeguimiento" Text="Seguimiento Eventos (CU8)" Clicked="OnSeguimientoClicked" BackgroundColor="#C5A059" TextColor="White" />
+                    <Button x:Name="BtnAsignarMusicos" Text="Asignar Músicos (CU7)" Clicked="OnAsignarMusicosClicked" BackgroundColor="#C5A059" TextColor="White" />
+                    <Button x:Name="BtnRecintos" Text="Catálogo Recintos (CU5)" Clicked="OnRecintosClicked" BackgroundColor="#C5A059" TextColor="White" />
+                    <Button x:Name="BtnClientes" Text="Catálogo Clientes (CU6)" Clicked="OnClientesClicked" BackgroundColor="#C5A059" TextColor="White" />
+                    <Button x:Name="BtnNuevoUsuario" Text="Nuevo Usuario (CU2)" Clicked="OnNuevoUsuarioClicked" BackgroundColor="#C5A059" TextColor="White" />
+                    <Button x:Name="BtnUbicacionBase" Text="Ubicación Base (CU3)" Clicked="OnUbicacionBaseClicked" BackgroundColor="#C5A059" TextColor="White" />
+                    <Button x:Name="BtnMisEventos" Text="Mis Eventos (CU9)" Clicked="OnMisEventosClicked" BackgroundColor="#C5A059" TextColor="White" IsVisible="False" />
+                    <Button x:Name="BtnChatEvento" Text="Chat por Evento (CU10)" Clicked="OnChatEventoClicked" BackgroundColor="#C5A059" TextColor="White" />
+                    <Button x:Name="BtnReportes" Text="Reportes (CU11)" Clicked="OnReportesClicked" BackgroundColor="#C5A059" TextColor="White" />
 
-                <Button Text="Cerrar Sesión"
-                        Clicked="OnCerrarSesionClicked"
-                        BackgroundColor="#B00020"
-                        TextColor="White"
-                        Margin="0,20,0,0" />
-            </VerticalStackLayout>
+                    <Button Text="Modo Smartphone"
+                            Clicked="OnCambiarAGalaxyClicked"
+                            BackgroundColor="#333333"
+                            TextColor="White"
+                            FontSize="12"
+                            Margin="0,12,0,0" />
+
+                    <Button Text="Cerrar Sesión"
+                            Clicked="OnCerrarSesionClicked"
+                            BackgroundColor="#B00020"
+                            TextColor="White" />
+                </VerticalStackLayout>
+            </ScrollView>
         </ContentPage>
     </FlyoutPage.Flyout>
     <FlyoutPage.Detail>

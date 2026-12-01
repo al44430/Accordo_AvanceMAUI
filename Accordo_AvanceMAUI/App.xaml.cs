@@ -2,15 +2,19 @@
 {
     public partial class App : Application
     {
-        // Estado global en memoria (Cascarón)
+        public static bool ModoGalaxyA15 { get; set; } = false;
+        public static bool EsModoGalaxyA15
+        {
+            get => ModoGalaxyA15;
+            set => ModoGalaxyA15 = value;
+        }
+
+        public static int UsuarioIdActual { get; set; } = 0;
         public static string UsuarioActual { get; set; } = string.Empty;
         public static string RolActual { get; set; } = string.Empty;
-        public static string UbicacionBaseDireccion { get; set; } = string.Empty;
-        public static double? UbicacionBaseLat { get; set; } = null;
-        public static double? UbicacionBaseLng { get; set; } = null;
-
-        // Control de línea de interfaz: false = Responsivo, true = Samsung Galaxy A15
-        public static bool EsModoGalaxyA15 { get; set; } = false;
+        public static string UbicacionBaseDireccion { get; set; } = "Av. Benito Juárez & Av. José Silvestre Aramberri, Centro, Monterrey, Nuevo León";
+        public static double? UbicacionBaseLat { get; set; } = 25.676175;
+        public static double? UbicacionBaseLng { get; set; } = -100.314400;
 
         public App()
         {
@@ -19,37 +23,32 @@
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(ConstruirRaiz(new NavigationPage(new LoginPage())));
+            return new Window(new NavigationPage(new LoginPage()));
         }
 
-        /// <summary>
-        /// Envuelve cualquier página o navegación dentro del marco del Galaxy A15
-        /// si el modo simulador está activo, o la devuelve directamente en modo Responsivo.
-        /// </summary>
-        public static Page ConstruirRaiz(Page contenido)
+        public static void NavegarAPagina(Page nuevaPagina, bool esRaiz = false)
         {
-            if (EsModoGalaxyA15)
-            {
-                if (Application.Current != null)
-                    Application.Current.UserAppTheme = AppTheme.Dark;
+            if (Current?.Windows.Count == 0) return;
 
-                return new GalaxyA15HostPage(contenido);
+            if (ModoGalaxyA15)
+            {
+                if (Current!.Windows[0].Page is GalaxyA15HostPage host)
+                {
+                    host.MostrarPagina(nuevaPagina);
+                }
+                else
+                {
+                    Current.Windows[0].Page = new GalaxyA15HostPage(nuevaPagina);
+                }
             }
             else
             {
-                if (Application.Current != null)
-                    Application.Current.UserAppTheme = AppTheme.Light;
-
-                return contenido;
+                Current!.Windows[0].Page = nuevaPagina is FlyoutPage
+                    ? nuevaPagina
+                    : new NavigationPage(nuevaPagina);
             }
         }
 
-        public static void CambiarRaiz(Page nuevaPagina)
-        {
-            if (Current?.Windows.Count > 0)
-            {
-                Current.Windows[0].Page = ConstruirRaiz(nuevaPagina);
-            }
-        }
+        public static void CambiarRaiz(Page nuevaPagina) => NavegarAPagina(nuevaPagina, esRaiz: true);
     }
 }

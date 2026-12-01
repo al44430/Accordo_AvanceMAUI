@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Accordo_AvanceMAUI.ReportesPage"
+             Title="Reportes Operativos (CU11)"
+             BackgroundColor="#0F2B1D">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="Reportes y Estadísticas" FontSize="20" FontAttributes="Bold" TextColor="White" />
+
+            <Border BackgroundColor="#0A1E14" Stroke="#333333" Padding="15" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Resumen General en SQLite" FontAttributes="Bold" FontSize="16" TextColor="#C5A059" />
+                    <Label x:Name="LabelTotalEventos" TextColor="White" FontSize="14" />
+                    <Label x:Name="LabelConfirmados" TextColor="LightGreen" FontSize="14" />
+                    <Label x:Name="LabelCotizaciones" TextColor="Gold" FontSize="14" />
+                    <Label x:Name="LabelCancelados" TextColor="#C5A059" FontSize="14" />
+                    <Label x:Name="LabelKmAcumulados" TextColor="Cyan" FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="#0A1E14" Stroke="#333333" Padding="15" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Municipios con Mayor Actividad" FontAttributes="Bold" FontSize="16" TextColor="#C5A059" />
+                    <Label x:Name="LabelTopMunicipios" TextColor="LightGray" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Actualizar Indicadores" Clicked="OnActualizarClicked" BackgroundColor="#C5A059" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

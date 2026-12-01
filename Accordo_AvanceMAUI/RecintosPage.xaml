@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Accordo_AvanceMAUI.RecintosPage"
+             Title="Catálogo Recintos (CU5)"
+             BackgroundColor="#0F2B1D">
+    <Grid RowDefinitions="Auto, Auto, *" Padding="16" RowSpacing="10">
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label Text="Catálogo de Recintos" FontSize="20" FontAttributes="Bold" TextColor="White" />
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
+                <Picker x:Name="PickerFiltroMunicipio" Grid.Column="0" Title="Municipio" TextColor="White" SelectedIndexChanged="OnFiltroChanged" />
+                <Entry x:Name="EntryBuscarRecinto" Grid.Column="1" Placeholder="Buscar nombre..." TextColor="White" PlaceholderColor="#C5A059" TextChanged="OnFiltroChanged" />
+            </Grid>
+            <Button Text="+ Nuevo Recinto" Clicked="OnToggleFormNuevoClicked" BackgroundColor="#C5A059" TextColor="White" HeightRequest="38" />
+        </VerticalStackLayout>
+
+        <Border x:Name="PanelNuevoRecinto" Grid.Row="1" IsVisible="False" BackgroundColor="#173B29" Stroke="#333333" Padding="12" StrokeShape="RoundRectangle 8">
+            <VerticalStackLayout Spacing="8">
+                <Entry x:Name="EntryNuevoNombre" Placeholder="Nombre del recinto" TextColor="White" PlaceholderColor="#C5A059" />
+                <Grid ColumnDefinitions="2*, *" ColumnSpacing="8">
+                    <Entry x:Name="EntryNuevoCalle" Grid.Column="0" Placeholder="Calle" TextColor="White" PlaceholderColor="#C5A059" />
+                    <Entry x:Name="EntryNuevoNumeroExt" Grid.Column="1" Placeholder="Núm. Ext." TextColor="White" PlaceholderColor="#C5A059" />
+                </Grid>
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
+                    <Entry x:Name="EntryNuevaColonia" Grid.Column="0" Placeholder="Colonia" TextColor="White" PlaceholderColor="#C5A059" />
+                    <Entry x:Name="EntryNuevoMunicipio" Grid.Column="1" Placeholder="Municipio" TextColor="White" PlaceholderColor="#C5A059" />
+                </Grid>
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
+                    <Entry x:Name="EntryNuevaLat" Grid.Column="0" Keyboard="Numeric" Placeholder="Latitud" TextColor="White" PlaceholderColor="#C5A059" />
+                    <Entry x:Name="EntryNuevaLng" Grid.Column="1" Keyboard="Numeric" Placeholder="Longitud" TextColor="White" PlaceholderColor="#C5A059" />
+                </Grid>
+                <Entry x:Name="EntryNuevoContacto" Placeholder="Teléfono / Contacto" TextColor="White" PlaceholderColor="#C5A059" />
+                <Button Text="Guardar Recinto" Clicked="OnGuardarRecintoClicked" BackgroundColor="#C5A059" TextColor="White" />
+            </VerticalStackLayout>
+        </Border>
+
+        <CollectionView x:Name="ListaRecintos" Grid.Row="2">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="#0A1E14" Stroke="#2C2C2E" Margin="0,4" Padding="12" StrokeShape="RoundRectangle 8">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding NombreRecinto}" FontAttributes="Bold" FontSize="15" TextColor="#C5A059" />
+                            <Label Text="{Binding LineaCalleNumero}" FontSize="12" TextColor="LightGreen" MinimumHeightRequest="18" />
+                            <Label Text="{Binding LineaColoniaMunicipio}" FontSize="12" TextColor="LightGray" MinimumHeightRequest="18" />
+                            <Label Text="{Binding NombreContacto}" FontSize="11" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

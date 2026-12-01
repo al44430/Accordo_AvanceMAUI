@@ -1,14 +1,78 @@
 ﻿<?xml version = "1.0" encoding = "UTF-8" ?>
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:local="clr-namespace:Accordo_AvanceMAUI"
              x:Class="Accordo_AvanceMAUI.App">
+    <!-- xmlns:local="clr-namespace:Accordo_AvanceMAUI"        ( antes de x:Class= ) -->
     <Application.Resources>
         <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
-                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
-            </ResourceDictionary.MergedDictionaries>
+            <!-- Paleta Oficial ACCORDO -->
+            <Color x:Key="VerdeBosque">#0F2B1D</Color>
+            <Color x:Key="VerdeBosqueTarjeta">#173B29</Color>
+            <Color x:Key="VerdeBosqueMenu">#0A1E14</Color>
+            <Color x:Key="Marfil">#F5F0E1</Color>
+            <Color x:Key="OroViejo">#C5A059</Color>
+            <Color x:Key="OroViejoSuave">#D8BC83</Color>
+
+            <!-- Fondo Verde Bosque en todas las pantallas -->
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor" Value="{StaticResource VerdeBosque}" />
+            </Style>
+
+            <!-- Textos en Marfil -->
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource Marfil}" />
+            </Style>
+
+            <!-- Campos de captura: texto Marfil y ejemplos (Placeholder) en Oro Viejo -->
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource Marfil}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource OroViejo}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource VerdeBosqueTarjeta}" />
+            </Style>
+
+            <Style TargetType="Editor">
+                <Setter Property="TextColor" Value="{StaticResource Marfil}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource OroViejo}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource VerdeBosqueTarjeta}" />
+            </Style>
+
+            <Style TargetType="Picker">
+                <Setter Property="TextColor" Value="{StaticResource Marfil}" />
+                <Setter Property="TitleColor" Value="{StaticResource OroViejo}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource VerdeBosqueTarjeta}" />
+            </Style>
+
+            <Style TargetType="DatePicker">
+                <Setter Property="TextColor" Value="{StaticResource Marfil}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource VerdeBosqueTarjeta}" />
+            </Style>
+
+            <Style TargetType="TimePicker">
+                <Setter Property="TextColor" Value="{StaticResource Marfil}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource VerdeBosqueTarjeta}" />
+            </Style>
+
+            <Style TargetType="CheckBox">
+                <Setter Property="Color" Value="{StaticResource OroViejo}" />
+            </Style>
+
+            <Style TargetType="RadioButton">
+                <Setter Property="TextColor" Value="{StaticResource Marfil}" />
+            </Style>
+
+            <!-- Botones resaltados en Oro Viejo con texto Verde Bosque oscuro para máximo contraste -->
+            <Style TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource OroViejo}" />
+                <Setter Property="TextColor" Value="{StaticResource VerdeBosqueMenu}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="8" />
+            </Style>
+
+            <!-- Tarjetas con borde Oro Viejo -->
+            <Style TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource VerdeBosqueTarjeta}" />
+                <Setter Property="Stroke" Value="{StaticResource OroViejo}" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

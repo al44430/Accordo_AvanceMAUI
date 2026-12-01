@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Accordo_AvanceMAUI.SeguimientoEventosPage"
+             Title="Seguimiento Eventos (CU8)"
+             BackgroundColor="#0F2B1D">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Seguimiento y Estatus de Eventos" FontSize="20" FontAttributes="Bold" TextColor="White" />
+
+            <Label Text="Selecciona un evento:" FontAttributes="Bold" TextColor="White" />
+            <Picker x:Name="PickerEventos" Title="Eventos registrados" TextColor="White" SelectedIndexChanged="OnEventoSeleccionadoChanged" />
+
+            <Border BackgroundColor="#173B29" Stroke="#333333" Padding="14" StrokeShape="RoundRectangle 8">
+                <Label x:Name="LabelDetalleEvento" Text="Selecciona un evento para ver su resumen y cambiar estatus." TextColor="LightGray" FontSize="13" />
+            </Border>
+
+            <Label Text="Nuevo estatus permitido:" FontAttributes="Bold" TextColor="White" />
+            <Picker x:Name="PickerNuevoEstatus" Title="Selecciona estatus" TextColor="White" />
+
+            <Button Text="Actualizar Estatus en SQLite"
+                    Clicked="OnActualizarEstatusClicked"
+                    BackgroundColor="#C5A059"
+                    TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

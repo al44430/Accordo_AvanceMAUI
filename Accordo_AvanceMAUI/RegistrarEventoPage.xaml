@@ -2,98 +2,219 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Accordo_AvanceMAUI.RegistrarEventoPage"
-             Title="Agendar Evento"
-             BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#000000}">
+             Title="Agendar Evento (CU4)"
+             BackgroundColor="#0F2B1D">
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="12">
-            <Label Text="Agendar Nuevo Evento" FontSize="20" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+            <Label Text="Agendar Nuevo Evento" FontSize="20" FontAttributes="Bold" TextColor="White" />
 
-            <Label x:Name="LabelAvisoBase"
-                   Text="⚠️ Configura primero la Ubicación Base en el menú antes de registrar eventos."
-                   TextColor="OrangeRed"
-                   FontAttributes="Bold"
-                   IsVisible="False" />
+            <!-- 1. Cliente Principal -->
+            <Label Text="1. Cliente Principal" FontSize="15" FontAttributes="Bold" TextColor="#C5A059" />
+            <Picker x:Name="PickerClienteExistente" Title="Seleccionar cliente registrado (o captura abajo)" TextColor="White" SelectedIndexChanged="OnClienteExistenteChanged" />
 
-            <Label Text="1. Cliente Principal (Obligatorio)" FontSize="16" FontAttributes="Bold" TextColor="#7C5CFF" />
-            <Entry x:Name="EntryClienteNombre" Placeholder="Nombre completo del cliente" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+            <Label FontAttributes="Bold" TextColor="White">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Nombre completo del cliente " />
+                        <Span Text="*" TextColor="#C5A059" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+            <Entry x:Name="EntryClienteNombre" Placeholder="Nombre completo del cliente" TextColor="White" PlaceholderColor="#C5A059" />
+
             <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
-                <Entry x:Name="EntryClienteWhatsApp" Grid.Column="0" Keyboard="Telephone" Placeholder="WhatsApp" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
-                <Entry x:Name="EntryClienteTelefono" Grid.Column="1" Keyboard="Telephone" Placeholder="Teléfono" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                    <Label FontAttributes="Bold" TextColor="White">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="WhatsApp " />
+                                <Span Text="*" TextColor="#C5A059" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Entry x:Name="EntryClienteWhatsApp" Keyboard="Telephone" Placeholder="WhatsApp" TextColor="White" PlaceholderColor="#C5A059" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label FontAttributes="Bold" TextColor="White">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Teléfono " />
+                                <Span Text="*" TextColor="#C5A059" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Entry x:Name="EntryClienteTelefono" Keyboard="Telephone" Placeholder="Teléfono" TextColor="White" PlaceholderColor="#C5A059" />
+                </VerticalStackLayout>
             </Grid>
-            <Entry x:Name="EntryClienteCorreo" Keyboard="Email" Placeholder="Correo electrónico" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
 
+            <Label FontAttributes="Bold" TextColor="White">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Correo electrónico " />
+                        <Span Text="*" TextColor="#C5A059" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+            <Entry x:Name="EntryClienteCorreo" Keyboard="Email" Placeholder="Correo electrónico" TextColor="White" PlaceholderColor="#C5A059" />
+
+            <!-- Contacto Alterno -->
             <HorizontalStackLayout Spacing="8">
-                <CheckBox x:Name="CheckAlterno" CheckedChanged="OnCheckAlternoChanged" Color="#7C5CFF" />
-                <Label Text="Agregar contacto alterno (Wedding planner)" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+                <CheckBox x:Name="CheckAlterno" CheckedChanged="OnCheckAlternoChanged" />
+                <Label Text="Agregar contacto alterno (Wedding planner)" TextColor="LightGray" VerticalOptions="Center" />
             </HorizontalStackLayout>
             <VerticalStackLayout x:Name="PanelAlterno" Spacing="8" IsVisible="False">
-                <Entry x:Name="EntryAlternoNombre" Placeholder="Nombre contacto alterno" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+                <Entry x:Name="EntryAlternoNombre" Placeholder="Nombre contacto alterno" TextColor="White" PlaceholderColor="#C5A059" />
                 <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
-                    <Entry x:Name="EntryAlternoWhatsApp" Grid.Column="0" Keyboard="Telephone" Placeholder="WhatsApp alterno" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
-                    <Entry x:Name="EntryAlternoTelefono" Grid.Column="1" Keyboard="Telephone" Placeholder="Teléfono alterno" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+                    <Entry x:Name="EntryAlternoWhatsApp" Grid.Column="0" Keyboard="Telephone" Placeholder="WhatsApp alterno" TextColor="White" PlaceholderColor="#C5A059" />
+                    <Entry x:Name="EntryAlternoTelefono" Grid.Column="1" Keyboard="Telephone" Placeholder="Teléfono alterno" TextColor="White" PlaceholderColor="#C5A059" />
                 </Grid>
-                <Entry x:Name="EntryAlternoCorreo" Keyboard="Email" Placeholder="Correo alterno" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+                <Entry x:Name="EntryAlternoCorreo" Keyboard="Email" Placeholder="Correo alterno" TextColor="White" PlaceholderColor="#C5A059" />
             </VerticalStackLayout>
 
-            <Label Text="2. Datos del Evento" FontSize="16" FontAttributes="Bold" TextColor="#7C5CFF" Margin="0,10,0,0" />
-            <Label Text="Tipo de evento:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
-            <Picker x:Name="PickerTipoEvento" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}">
+            <!-- 2. Datos del Evento y Recinto -->
+            <Label Text="2. Datos del Evento y Recinto" FontSize="15" FontAttributes="Bold" TextColor="#C5A059" Margin="0,8,0,0" />
+
+            <Label FontAttributes="Bold" TextColor="White">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Tipo de evento " />
+                        <Span Text="*" TextColor="#C5A059" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+            <Picker x:Name="PickerTipoEvento" Title="Tipo de evento" TextColor="White">
                 <Picker.ItemsSource>
                     <x:Array Type="{x:Type x:String}">
                         <x:String>Boda Religiosa</x:String>
                         <x:String>Boda Civil</x:String>
                         <x:String>Despedida de Soltera</x:String>
                         <x:String>Recepción</x:String>
-                        <x:String>Cena</x:String>
                         <x:String>Comida</x:String>
+                        <x:String>Cena</x:String>
                     </x:Array>
                 </Picker.ItemsSource>
             </Picker>
 
-            <Label Text="Recinto:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
-            <Picker x:Name="PickerRecinto" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}">
-                <Picker.ItemsSource>
-                    <x:Array Type="{x:Type x:String}">
-                        <x:String>Parroquia San José (Centro)</x:String>
-                        <x:String>Salón Las Quintas (Escobedo)</x:String>
-                        <x:String>Capilla Santa María (San Pedro)</x:String>
-                        <x:String>Quinta Los Nogales (Apodaca)</x:String>
-                    </x:Array>
-                </Picker.ItemsSource>
-            </Picker>
+            <Label FontAttributes="Bold" TextColor="White">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Municipio " />
+                        <Span Text="*" TextColor="#C5A059" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+            <Picker x:Name="PickerMunicipio" Title="Filtrar recintos por municipio" TextColor="White" SelectedIndexChanged="OnMunicipioChanged" />
+
+            <Label FontAttributes="Bold" TextColor="White">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Recinto " />
+                        <Span Text="*" TextColor="#C5A059" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+            <Picker x:Name="PickerRecinto" Title="Selecciona el recinto" TextColor="White" SelectedIndexChanged="OnRecintoChanged" />
+
+            <Border BackgroundColor="#173B29" Stroke="#333333" Padding="12" StrokeShape="RoundRectangle 8">
+                <Label x:Name="LabelDetalleRecinto" Text="Selecciona un recinto para ver dirección y párroco." FontSize="12" TextColor="LightGray" />
+            </Border>
 
             <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
                 <VerticalStackLayout Grid.Column="0">
-                    <Label Text="Fecha:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
-                    <DatePicker x:Name="PickerFecha" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+                    <Label FontAttributes="Bold" TextColor="White">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Fecha " />
+                                <Span Text="*" TextColor="#C5A059" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <DatePicker x:Name="PickerFecha" TextColor="White" />
                 </VerticalStackLayout>
                 <VerticalStackLayout Grid.Column="1">
-                    <Label Text="Hora:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
-                    <TimePicker x:Name="PickerHora" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+                    <Label FontAttributes="Bold" TextColor="White">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Hora " />
+                                <Span Text="*" TextColor="#C5A059" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <TimePicker x:Name="PickerHora" TextColor="White" />
                 </VerticalStackLayout>
             </Grid>
 
-            <Entry x:Name="EntryDuracion" Keyboard="Numeric" Placeholder="Duración en minutos (opcional)" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
-            <Editor x:Name="EditorNotas" Placeholder="Notas de logística..." HeightRequest="80" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label FontAttributes="Bold" TextColor="White">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Duración (minutos) " />
+                                <Span Text="*" TextColor="#C5A059" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Entry x:Name="EntryDuracion" Keyboard="Numeric" Placeholder="Ej. 60" Text="60" TextColor="White" PlaceholderColor="#C5A059" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label FontAttributes="Bold" TextColor="White">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Estatus inicial " />
+                                <Span Text="*" TextColor="#C5A059" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Picker x:Name="PickerEstadoInicial" Title="Estatus inicial" TextColor="White">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Cotizar</x:String>
+                                <x:String>Programado</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </VerticalStackLayout>
+            </Grid>
 
-            <Label Text="3. Logística y Traslado" FontSize="16" FontAttributes="Bold" TextColor="#7C5CFF" Margin="0,10,0,0" />
+            <Label Text="Notas de logística" FontAttributes="Bold" TextColor="White" />
+            <Editor x:Name="EditorNotas" Placeholder="Notas de logística..." HeightRequest="70" TextColor="White" PlaceholderColor="#C5A059" />
+
+            <!-- 3. Logística y Traslado Monterrey -->
+            <Label Text="3. Estimación de Traslado (Monterrey)" FontSize="15" FontAttributes="Bold" TextColor="#C5A059" Margin="0,8,0,0" />
             <Button Text="Calcular Traslado"
                     Clicked="OnCalcularTrasladoClicked"
-                    BackgroundColor="#2B0B98"
+                    BackgroundColor="#C5A059"
                     TextColor="White" />
 
-            <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
-                <Entry x:Name="EntryDistancia" Grid.Column="0" IsReadOnly="True" Placeholder="Distancia (km)" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
-                <Entry x:Name="EntryTiempo" Grid.Column="1" IsReadOnly="True" Placeholder="Traslado (min)" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#12151C}" />
+            <Grid ColumnDefinitions="*, *, *" ColumnSpacing="8">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="Distancia" FontSize="11" TextColor="LightGray" HorizontalOptions="Center" />
+                    <Entry x:Name="EntryDistancia" IsReadOnly="True" HorizontalTextAlignment="Center" TextColor="White" Placeholder="0.00 km" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Tráfico Normal" FontSize="11" TextColor="LightGray" HorizontalOptions="Center" />
+                    <Entry x:Name="EntryTiempoNormal" IsReadOnly="True" HorizontalTextAlignment="Center" TextColor="White" Placeholder="00:00:00" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="2">
+                    <Label Text="Hora Pico" FontSize="11" TextColor="LightGray" HorizontalOptions="Center" />
+                    <Entry x:Name="EntryTiempoPico" IsReadOnly="True" HorizontalTextAlignment="Center" TextColor="White" Placeholder="00:00:00" />
+                </VerticalStackLayout>
             </Grid>
+
+            <Border BackgroundColor="#0A1E14" Stroke="#333333" Padding="10" StrokeShape="RoundRectangle 8">
+                <Label Text="Advertencia: Las distancias y tiempos mostrados son estimaciones calculadas mediante un modelo matemático offline y no utilizan navegación GPS ni tráfico en tiempo real. Los trayectos reales pueden variar."
+                       FontSize="11"
+                       TextColor="#CCCCCC"
+                       LineBreakMode="WordWrap" />
+            </Border>
 
             <Label x:Name="LabelEstadoAgenda" FontAttributes="Bold" />
 
             <Button Text="Guardar Evento"
                     Clicked="OnGuardarEventoClicked"
-                    BackgroundColor="#16A34A"
+                    BackgroundColor="#C5A059"
                     TextColor="White"
-                    Margin="0,10,0,0" />
+                    Margin="0,8,0,0" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

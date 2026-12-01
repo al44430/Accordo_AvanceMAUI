@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using Accordo_AvanceMAUI.Services;
 
 namespace Accordo_AvanceMAUI
 {
@@ -6,6 +7,8 @@ namespace Accordo_AvanceMAUI
     {
         public static MauiApp CreateMauiApp()
         {
+            SQLitePCL.Batteries_V2.Init();
+
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()

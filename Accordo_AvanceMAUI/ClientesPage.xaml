@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Accordo_AvanceMAUI.ClientesPage"
+             Title="Catálogo Clientes (CU6)"
+             BackgroundColor="#0F2B1D">
+    <Grid RowDefinitions="Auto, *" Padding="16" RowSpacing="12">
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label Text="Directorio de Clientes" FontSize="20" FontAttributes="Bold" TextColor="White" />
+            <Entry x:Name="EntryNombre" Placeholder="Nombre completo" TextColor="White" PlaceholderColor="#C5A059" />
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
+                <Entry x:Name="EntryTelefono" Grid.Column="0" Keyboard="Telephone" Placeholder="Teléfono" TextColor="White" PlaceholderColor="#C5A059" />
+                <Entry x:Name="EntryWhatsApp" Grid.Column="1" Keyboard="Telephone" Placeholder="WhatsApp" TextColor="White" PlaceholderColor="#C5A059" />
+            </Grid>
+            <Entry x:Name="EntryCorreo" Keyboard="Email" Placeholder="Correo electrónico" TextColor="White" PlaceholderColor="#C5A059" />
+            <Entry x:Name="EntryNotas" Placeholder="Notas (opcional)" TextColor="White" PlaceholderColor="#C5A059" />
+            <Button Text="Guardar Cliente en SQLite" Clicked="OnGuardarClienteClicked" BackgroundColor="#C5A059" TextColor="White" />
+        </VerticalStackLayout>
+
+        <CollectionView x:Name="ListaClientes" Grid.Row="1" ItemSizingStrategy="MeasureFirstItem">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="#0A1E14" Stroke="#2C2C2E" Margin="0,4" Padding="12" StrokeShape="RoundRectangle 8">
+                        <VerticalStackLayout Spacing="3">
+                            <Label Text="{Binding NombreCompleto}" FontAttributes="Bold" FontSize="15" TextColor="White" />
+                            <Label Text="{Binding WhatsApp, StringFormat='WhatsApp: {0}'}" FontSize="12" TextColor="LightGreen" />
+                            <Label Text="{Binding Correo}" FontSize="12" TextColor="LightGray" />
+                            <Label Text="{Binding Notas}" FontSize="11" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

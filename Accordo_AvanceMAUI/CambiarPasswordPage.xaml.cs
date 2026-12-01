@@ -1,4 +1,6 @@
-﻿namespace Accordo_AvanceMAUI
+﻿using Accordo_AvanceMAUI.Services;
+
+namespace Accordo_AvanceMAUI
 {
     public partial class CambiarPasswordPage : ContentPage
     {
@@ -10,7 +12,7 @@
             _passwordTemporal = passwordTemporal;
         }
 
-        private void OnGuardarPasswordClicked(object sender, EventArgs e)
+        private async void OnGuardarPasswordClicked(object? sender, EventArgs e)
         {
             string nueva = EntryNuevaPassword.Text ?? string.Empty;
             string confirmacion = EntryConfirmarPassword.Text ?? string.Empty;
@@ -33,11 +35,12 @@
                 !nueva.Any(char.IsDigit) ||
                 !nueva.Any(c => !char.IsLetterOrDigit(c)))
             {
-                LabelErrores.Text = "La contraseña debe tener al menos 11 caracteres, mayúscula, minúscula, número y carácter especial.";
+                LabelErrores.Text = "Debe tener al menos 11 caracteres, mayúscula, minúscula, número y carácter especial.";
                 return;
             }
 
-            App.CambiarRaiz(new AppFlyoutPage());
+            await AccordoDatabaseService.ActualizarPasswordAsync(App.UsuarioIdActual, nueva);
+            App.NavegarAPagina(new AppFlyoutPage(), esRaiz: true);
         }
     }
 }

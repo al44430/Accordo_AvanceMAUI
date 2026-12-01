@@ -1,10 +1,18 @@
-﻿namespace Accordo_AvanceMAUI
+﻿using System.Globalization;
+using Accordo_AvanceMAUI.Services;
+
+namespace Accordo_AvanceMAUI
 {
     public partial class UbicacionBasePage : ContentPage
     {
         public UbicacionBasePage()
         {
             InitializeComponent();
+            EditorDireccion.Text = App.UbicacionBaseDireccion;
+            if (App.UbicacionBaseLat.HasValue)
+                EntryLatitud.Text = App.UbicacionBaseLat.Value.ToString("F6", CultureInfo.InvariantCulture);
+            if (App.UbicacionBaseLng.HasValue)
+                EntryLongitud.Text = App.UbicacionBaseLng.Value.ToString("F6", CultureInfo.InvariantCulture);
             ActualizarEstadoVisual();
         }
 
@@ -17,47 +25,33 @@
             }
             else
             {
-                LabelEstadoActual.TextColor = Color.FromArgb("#4ADE80");
+                LabelEstadoActual.TextColor = Colors.LightGreen;
                 LabelEstadoActual.Text = $"Actual: {App.UbicacionBaseDireccion} ({App.UbicacionBaseLat:F6}, {App.UbicacionBaseLng:F6})";
             }
         }
 
-        private void OnUbicarClicked(object sender, EventArgs e)
+        private async void OnGuardarUbicacionClicked(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(EntryCalle.Text) || string.IsNullOrWhiteSpace(EntryMunicipio.Text))
+            string latTxt = (EntryLatitud.Text ?? string.Empty).Replace(',', '.');
+            string lngTxt = (EntryLongitud.Text ?? string.Empty).Replace(',', '.');
+
+            if (!double.TryParse(latTxt, NumberStyles.Any, CultureInfo.InvariantCulture, out double lat) || lat < -90 || lat > 90 ||
+                !double.TryParse(lngTxt, NumberStyles.Any, CultureInfo.InvariantCulture, out double lng) || lng < -180 || lng > 180)
             {
-                LabelMensaje.TextColor = Color.FromArgb("#FF5252");
-                LabelMensaje.Text = "Completa al menos calle y municipio para ubicar.";
+                LabelMensaje.TextColor = Color.FromArgb("#FF6B6B");
+                LabelMensaje.Text = "Ingresa latitud (-90 a 90) y longitud (-180 a 180) válidas.";
                 return;
             }
 
-            EntryLatitud.Text = "25.798450";
-            EntryLongitud.Text = "-100.312540";
-            LabelMensaje.TextColor = Color.FromArgb("#60A5FA");
-            LabelMensaje.Text = "Coordenadas obtenidas correctamente. Presiona Guardar.";
-        }
+            string direccion = string.IsNullOrWhiteSpace(EditorDireccion.Text)
+                ? $"Coordenadas ({lat.ToString("F6", CultureInfo.InvariantCulture)}, {lng.ToString("F6", CultureInfo.InvariantCulture)})"
+                : EditorDireccion.Text.Trim();
 
-        private void OnGuardarUbicacionClicked(object sender, EventArgs e)
-        {
-            if (!double.TryParse(EntryLatitud.Text, out double lat) || lat < -90 || lat > 90 ||
-                !double.TryParse(EntryLongitud.Text, out double lng) || lng < -180 || lng > 180)
-            {
-                LabelMensaje.TextColor = Color.FromArgb("#FF5252");
-                LabelMensaje.Text = "Ingresa una latitud (-90 a 90) y longitud (-180 a 180) válidas.";
-                return;
-            }
-
-            string direccion = string.IsNullOrWhiteSpace(EntryCalle.Text)
-                ? $"Coordenadas ({lat:F6}, {lng:F6})"
-                : $"{EntryCalle.Text} {EntryNumExt.Text}, {EntryColonia.Text}, {EntryMunicipio.Text}, {EntryEstado.Text}";
-
-            App.UbicacionBaseDireccion = direccion;
-            App.UbicacionBaseLat = lat;
-            App.UbicacionBaseLng = lng;
-
+            await AccordoDatabaseService.GuardarUbicacionBaseAsync(direccion, lat, lng);
             ActualizarEstadoVisual();
-            LabelMensaje.TextColor = Color.FromArgb("#4ADE80");
-            LabelMensaje.Text = "La ubicación base se guardó correctamente.";
+
+            LabelMensaje.TextColor = Colors.LightGreen;
+            LabelMensaje.Text = "Ubicación base guardada en SQLite correctamente.";
         }
     }
 }
